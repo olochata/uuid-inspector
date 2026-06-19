@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node --experimental-strip-types src/cli.ts",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "node --experimental-strip-types --check src/uuid.ts && node --experimental-strip-types --check src/inspect.ts && node --experimental-strip-types --check src/cli.ts"
   },
   "author": "Evan Parker",
   "license": "MIT",
