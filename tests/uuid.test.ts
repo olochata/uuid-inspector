@@ -47,6 +47,13 @@ test("decodes a version 1 timestamp", () => {
   assert.equal(typeof fields.timestampMs, "number");
 });
 
+test("decodes a version 7 timestamp", () => {
+  const fields = inspectUuid("018f3c2a-7b1d-7c4e-8a2f-6d5c4b3a2910");
+  assert.equal(fields.version, 7);
+  assert.equal(fields.versionLabel, "Unix time-based");
+  assert.equal(typeof fields.timestampMs, "number");
+});
+
 test("renders text and JSON output", () => {
   const fields = inspectUuid("550e8400-e29b-41d4-a716-446655440000");
   assert.match(renderText(fields), /Version:\s+4/);
